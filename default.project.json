@@ -1,0 +1,14 @@
+{
+  "name": "dungeon-cartas",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Cartas": { "$path": "src/ReplicatedStorage/Cartas.luau" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$path": "src/ServerScriptService"
+    }
+  }
+}
