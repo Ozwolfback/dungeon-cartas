@@ -1,5 +1,7 @@
--- ServerScriptService/DatosJugador.server.luau
+-- ServerScriptService/DatosJugador.luau  (ModuleScript)
 -- Carga y guarda los datos de cada jugador con ProfileStore.
+-- Uso desde otros scripts:  local datos = DatosJugador.obtener(player)
+-- Se activa llamando a DatosJugador.iniciar() desde Main.server.luau.
 -- Requiere el módulo ProfileStore (loleris) en ServerScriptService.ProfileStore
 
 local Players = game:GetService("Players")
@@ -50,8 +52,6 @@ local function alEntrar(player)
 
 	if player.Parent == Players then
 		Perfiles[player] = perfil
-		-- Aquí puedes avisar al cliente de que los datos están listos
-		-- (p. ej. con un RemoteEvent para abrir la pantalla de selección)
 	else
 		perfil:EndSession()
 	end
@@ -65,12 +65,13 @@ local function alSalir(player)
 	end
 end
 
-Players.PlayerAdded:Connect(alEntrar)
-Players.PlayerRemoving:Connect(alSalir)
-
--- Por si algún jugador entró antes de que corriera este script
-for _, player in Players:GetPlayers() do
-	task.spawn(alEntrar, player)
+function DatosJugador.iniciar()
+	Players.PlayerAdded:Connect(alEntrar)
+	Players.PlayerRemoving:Connect(alSalir)
+	-- Por si algún jugador entró antes de que corriera este script
+	for _, player in Players:GetPlayers() do
+		task.spawn(alEntrar, player)
+	end
 end
 
 return DatosJugador
